@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "R-AADzeIupEQNkV1rjwlL"
+uri = "file://artifacts/ajlv/src/assets/hero-bg.png"
+type = "image"
+title = "Grand ceremony hall entrance"
+
+[[generated]]
+id = "6LQumLY1fOkpH4z4-ua8n"
+uri = "file://artifacts/ajlv/src/assets/leaders.png"
+type = "image"
+title = "Young African leaders collaborating"
+
+[[generated]]
+id = "pqIiXlZfCWqg4HhmSHmG5"
+uri = "file://artifacts/ajlv/src/assets/abstract-arch.png"
+type = "image"
+title = "Abstract gold and navy architecture"

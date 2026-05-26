@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AJLV – Académie des Jeunes Leaders Visionnaires"
+version = "1.0.0"
+id = "artifacts/ajlv"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22964
+
+[services.development]
+run = "pnpm --filter @workspace/ajlv run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ajlv", "run", "build" ]
+publicDir = "artifacts/ajlv/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22964"
+BASE_PATH = "/"
