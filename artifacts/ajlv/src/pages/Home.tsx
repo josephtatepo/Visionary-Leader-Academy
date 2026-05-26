@@ -10,11 +10,13 @@ import {
   Leaf, 
   ArrowRight,
   Menu,
-  X
+  X,
+  BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import FounderLetter from "@/components/FounderLetter";
 
 // @ts-ignore
 import logo1 from "../../../../attached_assets/IMG-20260526-WA0124_1779833589663.jpg";
@@ -30,7 +32,7 @@ const fadeInUp = {
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }
   }
 };
 
@@ -47,6 +49,7 @@ const staggerContainer = {
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [letterOpen, setLetterOpen] = useState(false);
   
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -174,13 +177,27 @@ export default function Home() {
               L'Académie des Jeunes Leaders Visionnaires forme la prochaine génération d'acteurs du changement en Afrique et dans le monde.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="rounded-none bg-sidebar-accent text-primary hover:bg-white w-full sm:w-auto px-8 py-6 text-base h-auto">
+              <Button size="lg" className="rounded-none bg-sidebar-accent text-primary hover:bg-white w-full sm:w-auto px-8 py-6 text-base h-auto" data-testid="button-join">
                 Rejoindre l'Académie <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button variant="outline" size="lg" className="rounded-none border-white/30 text-white hover:bg-white/10 w-full sm:w-auto px-8 py-6 text-base h-auto bg-transparent">
+              <Button variant="outline" size="lg" className="rounded-none border-white/30 text-white hover:bg-white/10 w-full sm:w-auto px-8 py-6 text-base h-auto bg-transparent" data-testid="button-learn-more">
                 En savoir plus
               </Button>
             </motion.div>
+
+            <motion.button
+              variants={fadeInUp}
+              onClick={() => setLetterOpen(true)}
+              className="mt-10 group inline-flex items-center gap-3 text-white/70 hover:text-sidebar-accent transition-colors mx-auto"
+              data-testid="button-open-letter"
+            >
+              <span className="w-10 h-10 rounded-full border border-white/30 group-hover:border-sidebar-accent flex items-center justify-center transition-colors">
+                <BookOpen className="w-4 h-4" />
+              </span>
+              <span className="text-sm tracking-[0.2em] uppercase font-medium border-b border-dashed border-white/30 group-hover:border-sidebar-accent pb-1">
+                Lire la lettre de la Fondatrice
+              </span>
+            </motion.button>
           </motion.div>
         </div>
         
@@ -406,6 +423,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FounderLetter open={letterOpen} onClose={() => setLetterOpen(false)} />
 
       {/* Footer */}
       <footer className="bg-[#081B36] text-white/60 py-12 border-t border-white/10">
